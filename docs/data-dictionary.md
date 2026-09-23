@@ -204,4 +204,48 @@
 - `payment_status` : `pending`, `paid`, `failed`, `refunded`
 - `fulfillment_status` : `received`, `in_production`, `shipped`, `delivered`, `cancelled`
 
+---
+
+## 🟩 Génération vidéo marketing (Supabase)
+
+### `master_briefs`
+| champ | type | notes |
+|---|---|---|
+| `master_brief_id` | uuid PK | |
+| `title` | text | nom interne du brief |
+| `tagline` | text | accroche principale de la campagne |
+| `key_message` | text | message clé à transmettre |
+| `visual_direction` | text | direction artistique et ambiance visuelle |
+| `hook_id` | text FK → `video_hooks` | type de hook d'accroche vidéo |
+| `collection_id` | text FK → `collections` | collection Airtable associée (nullable) |
+| `market` | text | `qatar` / `senegal` / `all` |
+| `language` | text | `fr` / `en` |
+| `status` | text | `draft` / `active` / `archived` |
+| `created_at` | timestamptz | UTC |
+
+### `video_hooks`
+| champ | type | notes |
+|---|---|---|
+| `hook_id` | text PK | ex. `question_hook`, `statement_hook`, `reveal_hook` |
+| `name_fr` / `name_en` | text | libellé |
+| `description` | text | comment utiliser ce hook |
+| `prompt_prefix` | text | amorce de prompt injectée en tête |
+
+### `video_generations`
+| champ | type | notes |
+|---|---|---|
+| `generation_id` | uuid PK | |
+| `master_brief_id` | uuid FK → `master_briefs` | |
+| `higgsfield_job_id` | text | id du job renvoyé par Higgsfield (null si dry_run) |
+| `prompt_used` | text | prompt exact soumis à Higgsfield |
+| `model` | text | ex. `seedance_2_5`, `kling3_0` |
+| `aspect_ratio` | text | `9:16`, `16:9` |
+| `duration_seconds` | integer | |
+| `dry_run` | boolean | true = test local sans appel Higgsfield |
+| `status` | text | `pending` / `processing` / `completed` / `failed` |
+| `video_url` | text | URL finale (null si dry_run ou en cours) |
+| `created_at` | timestamptz | UTC |
+
+---
+
 > ⚠️ Toute nouvelle table/champ doit être ajoutée ici **avant** d'apparaître dans le code (règle d'or CLAUDE.md).
